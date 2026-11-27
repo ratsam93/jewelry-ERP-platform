@@ -39,6 +39,8 @@ services:
         # Containers reach the public file host through Caddy (valid TLS cert).
         aliases:
           - files.${DOMAIN}
+      # Reaches Router API (/opt/router-api). Only Caddy and that app are on it.
+      router-edge: {}
     depends_on:
       api:
         condition: service_healthy
@@ -373,6 +375,10 @@ services:
 
 networks:
   caratflow: {}
+  # Create once on the server:
+  #   docker network create --subnet 172.29.0.0/24 router-edge
+  router-edge:
+    external: true
 
 volumes:
   mysql_data:

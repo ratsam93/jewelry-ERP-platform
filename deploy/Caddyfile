@@ -60,6 +60,19 @@ api.{$DOMAIN} {
 	}
 }
 
+# Router API (new-api), a separate Compose project in /opt/router-api. It is
+# reachable here over the external "router-edge" network. No "import common":
+# AI responses are streamed, so they are not compressed here.
+apishare.mastertheaishift.com {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy router-api:3000
+}
+
 # S3 API of MinIO, used for browser-facing presigned file URLs. The console is NOT
 # exposed. Requires a DNS A record for files.<DOMAIN>.
 files.{$DOMAIN} {
